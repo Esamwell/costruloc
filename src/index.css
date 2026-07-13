@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --canvas-parchment: #f5f5f7;
+  --surface-tile-1: #272729;
+  --ink: #1d1d1f;
+  --ink-muted: #86868b;
+  --surface-black: #000000;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--canvas-parchment);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- HARDWARE STORE --- */
+.hardware-store {
+  display: flex;
+  flex-direction: column;
+}
+
+.global-nav {
+  background-color: var(--surface-black);
+  color: #fff;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-content {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+}
+
+.nav-links span {
+  margin-left: 20px;
+  color: #c5c5c7;
+  cursor: pointer;
+}
+
+.hero-product {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 0;
+}
+
+.light-tile {
+  background-color: var(--canvas-parchment);
+}
+
+.dark-tile {
+  background-color: var(--surface-tile-1);
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  margin-bottom: 24px;
+}
+
+.dark-text {
+  color: #fff;
+}
+
+.cta-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  font-size: 17px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary);
+  font-size: 17px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+}
+
+.dark-secondary {
+  color: #2997ff;
+  border-color: #2997ff;
+}
+
+.product-placeholder {
+  width: 300px;
+  height: 300px;
+  margin-top: auto;
+  border-radius: 20px 20px 0 0;
+  background-color: #e0e0e0;
+  box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+}
+
+.cement-img {
+  background-color: #4a4a4a;
+}
+
+.apple-footer {
+  background-color: var(--canvas-parchment);
+  padding: 40px 20px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  border-top: 1px solid #d2d2d7;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.secret-btn {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.secret-btn:hover {
+  color: var(--primary);
+}
+
+/* --- TRANSITION --- */
+.transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #201b33; /* matches new starlight background */
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.transition-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
